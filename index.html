@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyUnpack - บันทึกของที่ซื้อมา</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen" class="screen active">
+        <div class="login-container">
+            <div class="logo">📦</div>
+            <h1>MyUnpack</h1>
+            <p>บันทึกของที่คุณซื้อมา</p>
+            <div id="g_id_onload"
+                data-client_id="YOUR_GOOGLE_CLIENT_ID"
+                data-callback="handleCredentialResponse"
+                data-auto_prompt="false">
+            </div>
+            <div class="g_id_signin"
+                data-type="standard"
+                data-size="large"
+                data-theme="outline"
+                data-text="sign_in_with"
+                data-shape="rectangular"
+                data-logo_alignment="left">
+            </div>
+            <button id="demo-login" class="demo-btn">🔓 Demo Mode (ไม่ต้อง Login)</button>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="app-screen" class="screen">
+        <!-- Header -->
+        <header>
+            <div class="header-content">
+                <h1>📦 MyUnpack</h1>
+                <div class="user-info">
+                    <span id="user-name"></span>
+                    <button id="logout-btn">ออกจากระบบ</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Add New Item Button -->
+            <button id="add-item-btn" class="fab">+ เพิ่มของใหม่</button>
+
+            <!-- Items Grid -->
+            <div id="items-grid" class="items-grid">
+                <!-- Items will be loaded here -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="empty-state">
+                <div class="empty-icon">📭</div>
+                <h2>ยังไม่มีรายการ</h2>
+                <p>กดปุ่ม "+ เพิ่มของใหม่" เพื่อเริ่มบันทึก</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Modal -->
+    <div id="item-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">เพิ่มของใหม่</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <form id="item-form">
+                <div class="form-group">
+                    <label>รูปภาพ</label>
+                    <div class="image-upload">
+                        <input type="file" id="item-image" accept="image/*">
+                        <div id="image-preview" class="image-preview">
+                            <span>📷 คลิกเพื่อเลือกรูป</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>ชื่อสินค้า *</label>
+                    <input type="text" id="item-name" required placeholder="เช่น iPhone 15 Pro">
+                </div>
+                <div class="form-group">
+                    <label>รายละเอียด</label>
+                    <textarea id="item-description" rows="3" placeholder="รายละเอียดเพิ่มเติม..."></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>ข้อดี ✅</label>
+                        <textarea id="item-pros" rows="3" placeholder="- ข้อดี 1&#10;- ข้อดี 2"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>ข้อเสีย ❌</label>
+                        <textarea id="item-cons" rows="3" placeholder="- ข้อเสีย 1&#10;- ข้อเสีย 2"></textarea>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>วันที่ซื้อ</label>
+                    <input type="date" id="item-date">
+                </div>
+                <div class="form-group">
+                    <label>ราคา (บาท)</label>
+                    <input type="number" id="item-price" placeholder="0">
+                </div>
+                <input type="hidden" id="item-id">
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="cancel-btn">ยกเลิก</button>
+                    <button type="submit" class="btn-primary">💾 บันทึก</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- View Item Modal -->
+    <div id="view-modal" class="modal">
+        <div class="modal-content view-content">
+            <button class="close-btn">&times;</button>
+            <div id="view-image" class="view-image"></div>
+            <div class="view-details">
+                <h2 id="view-name"></h2>
+                <p class="view-meta"><span id="view-date"></span> • <span id="view-price"></span></p>
+                <p id="view-description"></p>
+                <div class="pros-cons">
+                    <div class="pros">
+                        <h3>✅ ข้อดี</h3>
+                        <div id="view-pros"></div>
+                    </div>
+                    <div class="cons">
+                        <h3>❌ ข้อเสีย</h3>
+                        <div id="view-cons"></div>
+                    </div>
+                </div>
+                <div class="view-actions">
+                    <button id="edit-item-btn" class="btn-secondary">✏️ แก้ไข</button>
+                    <button id="delete-item-btn" class="btn-danger">🗑️ ลบ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading" class="loading">
+        <div class="spinner"></div>
+        <p>กำลังโหลด...</p>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
